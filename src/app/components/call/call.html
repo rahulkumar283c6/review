@@ -1,0 +1,31 @@
+<div style="padding: 20px; font-family: sans-serif; display: flex; justify-content: center; background-color: #f4f7f6; min-height: 95vh;">
+  
+  <div style="width: 100%; max-width: 400px; border-radius: 10px; overflow: hidden; background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column;">
+    
+    <div style="background: #0052cc; color: white; padding: 15px;">
+      <h3 style="margin: 0;">We Tour Support</h3>
+      <span style="font-size: 0.8rem;">Real-time Assistance</span>
+    </div>
+
+    <div style="height: 400px; overflow-y: auto; padding: 15px; background: #fff;">
+      <div *ngFor="let msg of messages()" 
+           [style.display]="'flex'" 
+           [style.justify-content]="msg.sender === 'Me' ? 'flex-end' : 'flex-start'"
+           style="margin-bottom: 10px;">
+        
+        <div [style.background]="msg.sender === 'Me' ? '#0052cc' : '#f0f2f5'" 
+             [style.color]="msg.sender === 'Me' ? 'white' : '#333'" 
+             style="padding: 8px 12px; border-radius: 10px; max-width: 80%; font-size: 0.9rem;">
+          <small style="display: block; font-size: 0.7rem; margin-bottom: 2px; opacity: 0.8;">{{msg.sender}}</small>
+          {{ msg.text }}
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 15px; border-top: 1px solid #eee; display: flex; gap: 5px;">
+      <input [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Type here..." style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+      <button (click)="sendMessage()" style="background: #0052cc; color: white; border: none; padding: 0 15px; border-radius: 4px; cursor: pointer;">Send</button>
+    </div>
+
+  </div>
+</div>

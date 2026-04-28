@@ -1,0 +1,44 @@
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <h3 class="fw-bold m-0"><i class="bi bi-cpu-fill me-2 text-warning"></i>Service Center</h3>
+    <span class="badge bg-dark rounded-pill px-3 py-2">{{tickets.length}} Active Tickets</span>
+  </div>
+
+  <div *ngFor="let t of tickets" class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden ticket-card">
+    <div class="card-body p-4">
+      <div class="row align-items-center">
+        <div class="col-lg-3 mb-3 mb-lg-0">
+          <div class="d-flex align-items-center mb-2">
+            <span class="badge bg-warning text-dark me-2">{{ t.id }}</span>
+            <small class="text-muted fw-bold text-uppercase ls-1" style="font-size: 0.65rem;">{{ t.date | date:'shortDate' }}</small>
+          </div>
+          <h5 class="fw-bold mb-1">{{ t.category }}</h5>
+          <p class="small text-muted text-truncate mb-0" style="max-width: 200px;">{{ t.description }}</p>
+        </div>
+
+        <div class="col-lg-6 mb-3 mb-lg-0">
+          <div class="d-flex justify-content-between stepper-container px-4">
+            <div class="step active">
+              <div class="dot"><i class="bi bi-plus"></i></div>
+              <div class="label">Raised</div>
+            </div>
+            <div class="step" [class.active]="t.status !== 'Open'">
+              <div class="dot"><i class="bi bi-gear-fill"></i></div>
+              <div class="label">Processing</div>
+            </div>
+            <div class="step" [class.active]="t.status === 'Resolved'">
+              <div class="dot"><i class="bi bi-check-lg"></i></div>
+              <div class="label">Resolved</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 text-lg-end">
+          <button (click)="downloadReceipt(t)" class="btn btn-dark rounded-pill px-4 py-2 fw-bold small">
+            <i class="bi bi-file-earmark-pdf-fill me-1"></i> DOWNLOAD RECEIPT
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="container py-5">
+  <div class="row mb-5 align-items-center bg-dark text-white p-4 rounded-5 shadow mx-1">
+    <div class="col-md-6 text-center text-md-start">
+      <h6 class="text-warning text-uppercase ls-2">Global Satisfaction</h6>
+      <h1 class="display-3 fw-bold mb-0">{{ reviewService.overallAvg() | number:'1.1-1' }}★</h1>
+    </div>
+    <div class="col-md-6 text-center text-md-end">
+      <div class="h4 mb-0 fw-light">Total Feedback: <b class="text-warning">{{ reviewService.totalReviews() }}</b></div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6" *ngFor="let r of reviewService.reviews()">
+      <div class="card border-0 shadow-sm p-4 rounded-4 h-100 card-hover">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="d-flex align-items-center">
+            <img [src]="r.image" width="50" class="rounded-circle me-3 border border-2 border-warning">
+            <div>
+              <h6 class="fw-bold mb-0">{{ r.name }}</h6>
+              <span class="badge bg-warning text-dark rounded-pill" style="font-size: 0.6rem;">{{ r.category }}</span>
+            </div>
+          </div>
+          <div class="text-end">
+            <div class="h4 fw-black text-warning mb-0">{{ r.rating | number:'1.1-1' }}</div>
+            <small class="text-muted fw-bold" style="font-size: 0.6rem;">AVG SCORE</small>
+          </div>
+        </div>
+
+        <p class="text-muted mb-4 italic">"{{ r.comment }}"</p>
+
+        <div class="d-flex flex-wrap gap-2 pt-3 border-top mt-auto">
+          <div *ngFor="let sub of r.subRatings | keyvalue" class="mini-badge">
+            <span class="opacity-50">{{ sub.key }}</span>
+            <span class="text-warning fw-bold ms-1">{{ sub.value }}★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

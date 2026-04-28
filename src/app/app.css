@@ -1,0 +1,36 @@
+.content-wrapper {
+  min-height: calc(100vh - 150px); /* Adjust based on navbar/footer height */
+  background: #f8f9fa;
+}
+
+.nav-link.active {
+  color: #ffc107 !important; /* Warning yellow for active link */
+  font-weight: bold;
+  border-bottom: 2px solid #ffc107;
+}
+
+.navbar-brand i {
+  font-size: 1.5rem;
+}
+
+.brand-cursive {
+  font-family: 'Dancing Script', cursive !important;
+  color: #d4a373;
+  font-size: 2.2rem;
+  vertical-align: middle;
+}
+ 
+.brand-cursive {
+  font-family: 'Dancing Script', cursive !important;
+  color: #d4a373; /* Cream Tan */
+  font-size: 2.2rem;
+  vertical-align: middle;
+  line-height: 0;
+}
+ 
+.brand-logo {
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-size: 1.6rem;
+  color: #333;
+}

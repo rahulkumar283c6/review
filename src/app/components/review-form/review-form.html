@@ -1,0 +1,38 @@
+<div class="container py-4">
+  <div class="card p-4 border-0 shadow-lg rounded-5 bg-white">
+    
+    <div class="btn-group w-100 mb-4 p-1 bg-light rounded-pill">
+      <button (click)="setCategory('Hotel')" [class.btn-dark]="selectedCategory() === 'Hotel'" class="btn rounded-pill fw-bold">HOTEL</button>
+      <button (click)="setCategory('Flight')" [class.btn-dark]="selectedCategory() === 'Flight'" class="btn rounded-pill fw-bold">FLIGHT</button>
+    </div>
+
+    <div class="text-center mb-4 py-3 bg-warning-subtle rounded-4">
+      <h6 class="text-uppercase fw-black small ls-2 opacity-50">Calculated Overall Score</h6>
+      <h1 class="display-2 fw-bold text-warning mb-0">{{ calculatedRating() | number:'1.1-1' }}</h1>
+      <div class="d-flex justify-content-center gap-1">
+         <i *ngFor="let s of [1,2,3,4,5]" class="bi fs-4" 
+            [class]="s <= calculatedRating() ? 'bi-star-fill text-warning' : 'bi-star text-muted'"></i>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 mb-2" *ngFor="let item of criteria()">
+        <label class="small fw-bold text-muted text-uppercase d-block mb-1">{{ item }}</label>
+        <div class="d-flex gap-1">
+          <i *ngFor="let s of [1,2,3,4,5]" (click)="updateSubRating(item, s)"
+             class="bi fs-5 cursor-pointer" 
+             [class]="s <= (subRatings()[item] || 0) ? 'bi-star-fill text-warning' : 'bi-star text-muted'"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-floating mb-3">
+      <textarea [(ngModel)]="comment" class="form-control border-0 bg-light" placeholder="Leave a comment" style="height: 100px"></textarea>
+      <label class="text-muted">Detailed Feedback...</label>
+    </div>
+
+    <button (click)="submit()" class="btn btn-warning w-100 py-3 rounded-pill fw-bold shadow">
+      SUBMIT {{ selectedCategory() }} REVIEW
+    </button>
+  </div>
+</div>

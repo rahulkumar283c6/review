@@ -1,0 +1,28 @@
+<div class="container py-5">
+  <div class="card support-card shadow-lg border-0 rounded-4">
+    <div class="card-body p-4">
+      <h3 class="fw-bold mb-4"><i class="bi bi-headset me-2"></i>Raise a Support Ticket</h3>
+      
+      <div class="mb-3">
+        <label class="form-label fw-bold">What's the issue?</label>
+        <select class="form-select custom-select" [(ngModel)]="selectedCategory">
+          <option value="" disabled>Select Category</option>
+          <option *ngFor="let cat of issueCategories" [value]="cat">{{cat}}</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Describe your problem</label>
+        <textarea class="form-control" rows="4" [(ngModel)]="description" placeholder="Explain the issue in detail..."></textarea>
+      </div>
+
+      <button class="btn btn-dark w-100 py-3 rounded-pill" (click)="submitTicket()" [disabled]="!selectedCategory || !description">
+        Submit Ticket
+      </button>
+
+      <div class="alert alert-success mt-3 rounded-4 animate__animated animate__fadeIn" *ngIf="isSubmitted">
+        ✅ Ticket raised! Our agent will contact you soon.
+      </div>
+    </div>
+  </div>
+</div>

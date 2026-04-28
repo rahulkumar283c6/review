@@ -1,0 +1,22 @@
+.ls-2 { letter-spacing: 2px; }
+.fw-black { font-weight: 900; }
+.cursor-pointer { cursor: pointer; }
+.card-hover { transition: transform 0.3s ease; }
+.card-hover:hover { transform: translateY(-8px); border-bottom: 4px solid #ffc107 !important; }
+
+.mini-badge {
+  background: #f8f9fa;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 1px solid #eee;
+}
+
+.italic { font-style: italic; }
+
+/* Background for the overall rating display */
+.bg-warning-subtle {
+  background-color: #fff9e6 !important;
+}

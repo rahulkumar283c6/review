@@ -1,0 +1,34 @@
+.review-page-wrapper {
+  background: #f8f9fa;
+  min-height: 80vh;
+}
+
+.star-icon {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.star-icon:hover {
+  transform: scale(1.2);
+}
+
+.ls-1 {
+  letter-spacing: 1px;
+}
+
+.form-control:focus {
+  border-color: #ffc107;
+}
+
+
+.animate__fadeIn {
+  animation-duration: 0.5s;
+}
+
+.card {
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}

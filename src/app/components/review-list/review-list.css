@@ -1,0 +1,30 @@
+.review-card {
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.italic {
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.rating-badge {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  transform: scale(1.05);
+}

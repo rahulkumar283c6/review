@@ -1,0 +1,42 @@
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand-logo" href="#">
+      <!-- <i class="bi bi-airplane-engines-fill me-2 text-warning"></i>TravelEase -->
+      <span class="brand-cursive" style="color: white;">We</span><i style="color: white;">Tour</i>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/review-form" routerLinkActive="active">Give Review</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/reviews" routerLinkActive="active">View Reviews</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/raise-ticket" routerLinkActive="active">Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/support-dashboard" routerLinkActive="active">My Tickets</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/call" routerLinkActive="active">My Chat</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="content-wrapper">
+  <router-outlet></router-outlet>
+</main>
+<!-- 
+<footer class="bg-light text-center py-4 mt-auto border-top">
+  <span class="brand-cursive" style="color: white;">We</span><i style="color: white;">Tour</i>
+
+  
+</footer> -->
